@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SongBook - Your Music Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-music"></i> SongBook</h1>
+                <div class="header-actions">
+                    <button id="searchBtn" class="icon-btn" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeBtn" class="icon-btn" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div id="searchContainer" class="search-container hidden">
+            <div class="search-wrapper">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search songs, artists, lyrics..."
+                    autocomplete="off"
+                >
+                <button id="closeSearchBtn" class="search-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-tab" data-tab="browse">
+                <i class="fas fa-th"></i>
+                <span>Browse</span>
+            </button>
+            <button class="nav-tab" data-tab="favorites">
+                <i class="fas fa-heart"></i>
+                <span>Favorites</span>
+            </button>
+            <button class="nav-tab" data-tab="playlist">
+                <i class="fas fa-list"></i>
+                <span>Lists</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Home Tab -->
+            <section id="home" class="tab-content active">
+                <div class="featured-section">
+                    <h2>Featured</h2>
+                    <div class="featured-carousel">
+                        <div class="featured-card">
+                            <div class="card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <h3>Summer Hits 2024</h3>
+                            <p>25 songs</p>
+                        </div>
+                        <div class="featured-card">
+                            <div class="card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Romantic Melodies</h3>
+                            <p>18 songs</p>
+                        </div>
+                        <div class="featured-card">
+                            <div class="card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-compact-disc"></i>
+                            </div>
+                            <h3>Classic Collection</h3>
+                            <p>32 songs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recently-played-section">
+                    <h2>Recently Played</h2>
+                    <div id="recentlyPlayedList" class="song-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="recommended-section">
+                    <h2>Recommended For You</h2>
+                    <div id="recommendedList" class="song-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Browse Tab -->
+            <section id="browse" class="tab-content">
+                <div class="categories-section">
+                    <h2>Browse by Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" data-category="pop">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Pop</h3>
+                            <p>42 songs</p>
+                        </div>
+                        <div class="category-card" data-category="rock">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <i class="fas fa-guitar"></i>
+                            </div>
+                            <h3>Rock</h3>
+                            <p>35 songs</p>
+                        </div>
+                        <div class="category-card" data-category="jazz">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                <i class="fas fa-saxophone"></i>
+                            </div>
+                            <h3>Jazz</h3>
+                            <p>28 songs</p>
+                        </div>
+                        <div class="category-card" data-category="classical">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                <i class="fas fa-violin"></i>
+                            </div>
+                            <h3>Classical</h3>
+                            <p>45 songs</p>
+                        </div>
+                        <div class="category-card" data-category="hiphop">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <h3>Hip-Hop</h3>
+                            <p>31 songs</p>
+                        </div>
+                        <div class="category-card" data-category="indie">
+                            <div class="category-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                <i class="fas fa-record-vinyl"></i>
+                            </div>
+                            <h3>Indie</h3>
+                            <p>24 songs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="categoryView" class="category-view hidden">
+                    <button id="backBtn" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <h2 id="categoryTitle"></h2>
+                    <div id="categorySongs" class="song-list"></div>
+                </div>
+            </section>
+
+            <!-- Favorites Tab -->
+            <section id="favorites" class="tab-content">
+                <div class="empty-state hidden" id="favoritesEmpty">
+                    <i class="fas fa-heart"></i>
+                    <h3>No Favorites Yet</h3>
+                    <p>Songs you mark as favorites will appear here</p>
+                </div>
+                <div id="favoritesList" class="song-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Playlists Tab -->
+            <section id="playlist" class="tab-content">
+                <div class="playlist-header">
+                    <h2>My Playlists</h2>
+                    <button id="createPlaylistBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> New Playlist
+                    </button>
+                </div>
+                <div id="playlistsList" class="playlists-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <div class="empty-state hidden" id="playlistsEmpty">
+                    <i class="fas fa-list"></i>
+                    <h3>No Playlists Yet</h3>
+                    <p>Create a new playlist to organize your favorite songs</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Now Playing Bar -->
+        <div class="now-playing-bar" id="nowPlayingBar">
+            <div class="now-playing-content">
+                <div class="playing-info">
+                    <div class="playing-img">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="playing-details">
+                        <p class="playing-title" id="playingTitle">No song playing</p>
+                        <p class="playing-artist" id="playingArtist">Select a song</p>
+                    </div>
+                </div>
+                <button class="play-btn-small" id="playBtnSmall">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Song Detail Modal -->
+        <div id="songModal" class="modal hidden">
+            <div class="modal-content">
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                
+                <div class="song-player">
+                    <div class="album-art">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    
+                    <div class="song-info">
+                        <h2 id="modalTitle">Song Title</h2>
+                        <p id="modalArtist">Artist Name</p>
+                        <div class="song-meta">
+                            <span id="modalAlbum">Album</span>
+                            <span id="modalYear">2024</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <span class="time" id="currentTime">0:00</span>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <span class="time" id="duration">0:00</span>
+                    </div>
+
+                    <div class="player-controls">
+                        <button id="prevBtn" class="control-btn">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button id="playBtn" class="control-btn play-btn-lg">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="nextBtn" class="control-btn">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                    </div>
+
+                    <div class="player-actions">
+                        <button id="favBtn" class="action-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button id="shareBtn" class="action-btn">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button id="addPlaylistBtn" class="action-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="lyrics-section">
+                        <h3>Lyrics</h3>
+                        <p id="lyricsText">Lyrics will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Playlist Modal -->
+        <div id="createPlaylistModal" class="modal hidden">
+            <div class="modal-content modal-form">
+                <button class="modal-close" id="closePlaylistModal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2>Create New Playlist</h2>
+                <form id="playlistForm">
+                    <div class="form-group">
+                        <label for="playlistName">Playlist Name</label>
+                        <input type="text" id="playlistName" placeholder="Enter playlist name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="playlistDesc">Description</label>
+                        <textarea id="playlistDesc" placeholder="Add a description..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Create Playlist</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
